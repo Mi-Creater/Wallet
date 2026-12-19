@@ -1,0 +1,189 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101828">
+<title>LedgerPro — Accounts</title>
+<style>
+:root{--ink:#101828;--navy:#172b4d;--green:#12a66a;--red:#d92d20;--muted:#667085;--line:#eaecf0;--bg:#f2f4f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:8px 10px;font-weight:650;font-size:12px}
+.app{max-width:520px;min-height:100dvh;margin:auto;background:#fff;box-shadow:0 0 32px #10182812}
+header{background:linear-gradient(135deg,#101828,#203c63);color:#fff;padding:20px 18px 22px;border-radius:0 0 22px 22px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:19px;font-weight:850;letter-spacing:.2px}.tag{font-size:11px;color:#d0f5df;background:#ffffff16;border:1px solid #ffffff25;border-radius:30px;padding:6px 9px}
+header p{margin:4px 0 0;color:#cbd5e1;font-size:12px}
+main{padding:17px}.screen{display:none}.screen.active{display:block}
+h2{font-size:19px;margin:0 0 4px}h3{font-size:14px;margin:0 0 10px}.muted{color:var(--muted);font-size:12px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:4px 0 14px}
+.btn-primary{background:var(--green);color:#fff}.btn-dark{background:var(--navy);color:#fff}.btn-light{background:#f2f4f7;color:#344054}.btn-danger{background:#fef3f2;color:var(--red)}.btn-small{padding:6px 8px;font-size:11px;border-radius:8px}
+input,select,textarea{width:100%;border:1px solid #d0d5dd;border-radius:9px;padding:8px 9px;background:#fff;color:var(--ink);outline:none;font-size:13px}
+input:focus,select:focus,textarea:focus{border-color:#84caff;box-shadow:0 0 0 3px #2e90fa18}
+label{display:block;font-size:12px;font-weight:700;color:#344054;margin:11px 0 5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-actions{display:flex;gap:8px;margin-top:14px}.form-actions button{flex:1}
+.card{border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:11px;background:#fff}
+.person{display:flex;align-items:center;gap:12px}.avatar{width:42px;height:42px;border-radius:13px;background:#e8f7ef;color:#087443;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.person-main{min-width:0;flex:1}.person-name{font-weight:750;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.balance{font-weight:800;font-variant-numeric:tabular-nums}.positive{color:var(--green)}.negative{color:var(--red)}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:14px 0}.stat{background:#f8fafc;border:1px solid var(--line);border-radius:13px;padding:12px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:18px;margin-top:3px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar>*{flex:1;min-width:100px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+table{border-collapse:collapse;width:100%;min-width:650px;font-size:12px}th{background:#f9fafb;color:#475467;text-align:left;font-size:11px;white-space:nowrap}td,th{padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}.type-received{color:var(--green);font-weight:750}.type-paid{color:var(--red);font-weight:750}.row-actions{white-space:nowrap}.row-actions button{padding:5px 7px;font-size:11px;margin:1px}
+.empty{text-align:center;padding:28px 15px;color:var(--muted);border:1px dashed #d0d5dd;border-radius:14px}
+.notice{background:#fffaeb;border:1px solid #fedf89;color:#93370d;border-radius:11px;padding:10px;font-size:12px;margin:10px 0}
+.backhint{font-size:11px;color:#98a2b3;margin-top:10px}
+.modal{position:fixed;inset:0;background:#10182880;display:none;align-items:flex-end;justify-content:center;z-index:5;padding:12px}.modal.show{display:flex}.sheet{width:min(520px,100%);background:#fff;border-radius:20px 20px 14px 14px;padding:18px;max-height:92dvh;overflow:auto}.sheet h3{font-size:17px}.sheet .close{float:right;background:#f2f4f7;padding:6px 10px}
+.trashitem{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}.trashitem strong{display:block}.trashmeta{font-size:12px;color:var(--muted);margin:4px 0 9px;overflow-wrap:anywhere}
+.footer{text-align:center;color:#98a2b3;font-size:11px;padding:16px}
+@media(min-width:520px){body{padding:16px 0}.app{border-radius:24px;overflow:hidden;min-height:calc(100dvh - 32px)}}
+@media print{body{background:#fff}.app{box-shadow:none;max-width:none}.no-print,header,.footer{display:none!important}main{padding:0}.screen{display:none!important}#statementScreen{display:block!important}.tablewrap{overflow:visible}table{min-width:0;width:100%;font-size:10px}td,th{padding:6px 4px}.row-actions{display:none}.print-title{display:block!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="no-print"><div class="top"><div><div class="brand">LedgerPro</div><p>Personal accounts & transaction records</p></div><span class="tag">AUTO-SAVED</span></div></header>
+<main>
+<section id="homeScreen" class="screen active">
+ <div class="section-head"><div><h2>People & Accounts</h2><div class="muted">Manage every person's statement separately.</div></div><div style="display:flex;gap:6px"><button class="btn-light btn-small" onclick="openTrash()">Trash</button><button class="btn-primary" onclick="openPersonForm()">+ Add person</button></div></div>
+ <div class="statgrid"><div class="stat"><small>Total people</small><strong id="peopleCount">0</strong></div><div class="stat"><small>Combined balance</small><strong id="combinedBalance">0.00</strong></div></div>
+ <div id="peopleList"></div>
+ <div class="backhint">Your records are saved automatically on this device.</div>
+</section>
+
+<section id="statementScreen" class="screen">
+ <div class="section-head no-print"><div><h2 id="personTitle">Statement</h2><div class="muted" id="personSub"></div></div><button class="btn-light btn-small" onclick="showHome()">All people</button></div>
+ <div class="print-title" style="display:none"><h2 id="printPersonTitle"></h2><p id="printPersonSub"></p></div>
+ <div class="statgrid">
+  <div class="stat"><small>Current balance</small><strong id="currentBalance">0.00</strong></div>
+  <div class="stat"><small>Opening balance</small><strong id="openingBalance">0.00</strong></div>
+  <div class="stat"><small>Total received</small><strong class="positive" id="totalReceived">0.00</strong></div>
+  <div class="stat"><small>Total paid / spent</small><strong class="negative" id="totalPaid">0.00</strong></div>
+ </div>
+ <div class="toolbar no-print">
+  <button class="btn-primary" onclick="openEntryForm()">+ Add entry</button>
+  <button class="btn-dark" onclick="downloadPDF()">Download PDF</button>
+  <button class="btn-light" onclick="shareStatement()">Share image</button>
+ </div>
+ <div class="toolbar no-print">
+  <select id="typeFilter" onchange="renderStatement()"><option value="">All types</option><option>Received</option><option>Paid</option></select>
+  <input id="fromFilter" type="date" aria-label="From date" onchange="renderStatement()">
+  <input id="toFilter" type="date" aria-label="To date" onchange="renderStatement()">
+ </div>
+ <div class="tablewrap"><table><thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Note</th><th>Expense for<br><select id="expenseFilter" onchange="renderStatement()" style="min-width:125px;margin-top:5px;padding:5px;font-size:11px"><option value="">All</option><option value="Personal expense">Personal</option><option value="Person's expense">Person</option><option value="Not applicable">N/A</option></select></th><th>Remaining</th><th class="no-print">Actions</th></tr></thead><tbody id="entriesBody"></tbody></table></div>
+ <div id="noEntries" class="empty" style="display:none;margin-top:12px">No transactions match this filter.</div>
+ <div class="toolbar no-print"><button class="btn-light" onclick="openPersonEdit()">Edit person / opening balance</button><button class="btn-danger" onclick="deletePerson()">Delete this account</button></div>
+</section>
+
+<section id="trashScreen" class="screen">
+ <div class="section-head"><div><h2>Trash</h2><div class="muted">Deleted accounts and entries stay here until permanently removed.</div></div><button class="btn-light btn-small" onclick="showHome()">Close</button></div>
+ <div id="trashList"></div>
+</section>
+</main><div class="footer">LedgerPro · Private local records</div>
+</div>
+
+<div class="modal" id="modal"><div class="sheet"><button class="close" onclick="closeModal()">✕</button><div id="modalContent"></div></div></div>
+<script>
+const KEY='ledgerpro_v1';
+let db=loadDB(), currentId=null, view='home', editingEntry=null;
+function loadDB(){try{return JSON.parse(localStorage.getItem(KEY))||{people:[],trash:[]}}catch(e){return{people:[],trash:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function money(n){return (Number(n)||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function person(){return db.people.find(p=>p.id===currentId)}
+function balance(p){return Number(p.opening||0)+p.entries.reduce((s,e)=>s+(e.type==='Received'?1:-1)*Number(e.amount||0),0)}
+function showScreen(name){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(name+'Screen').classList.add('active');view=name}
+function showHome(){history.pushState({screen:'home'},'','#home');currentId=null;showScreen('home');renderHome()}
+function openStatement(pid){currentId=pid;history.pushState({screen:'statement',pid},'','#statement-'+pid);showScreen('statement');renderStatement()}
+window.addEventListener('popstate',()=>{if(view==='statement'||view==='trash'){currentId=null;showScreen('home');renderHome()}else{showScreen('home');renderHome()}});
+function renderHome(){
+ document.getElementById('peopleCount').textContent=db.people.length;
+ document.getElementById('combinedBalance').textContent=money(db.people.reduce((s,p)=>s+balance(p),0));
+ const host=document.getElementById('peopleList');
+ if(!db.people.length){host.innerHTML='<div class="empty">No accounts yet.<br>Tap <b>Add person</b> to create your first account.</div>';return}
+ host.innerHTML=db.people.map(p=>`<div class="card"><div class="person"><div class="avatar">${esc((p.name||'?').trim().charAt(0).toUpperCase())}</div><div class="person-main"><div class="person-name">${esc(p.name)}</div><div class="muted">${p.entries.length} transactions · Opening ${money(p.opening)}</div></div><div style="text-align:right"><div class="balance ${balance(p)>=0?'positive':'negative'}">${money(balance(p))}</div><button class="btn-dark btn-small" onclick="openStatement('${p.id}')">Statement →</button></div></div></div>`).join('');
+}
+function openModal(html){document.getElementById('modalContent').innerHTML=html;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function openPersonForm(p=null){
+ openModal(`<h3>${p?'Edit account':'Add new person'}</h3><form onsubmit="savePerson(event,'${p?.id||''}')"><label>Person name *</label><input id="pName" required maxlength="80" value="${esc(p?.name||'')}" placeholder="e.g. Ahmed Khan"><label>Opening balance</label><input id="pOpening" type="number" step="0.01" value="${Number(p?.opening||0)}"><div class="muted">Positive means money currently held for this person; negative means you owe them.</div><div class="form-actions"><button type="button" class="btn-light" onclick="closeModal()">Cancel</button><button class="btn-primary">Save account</button></div></form>`)
+}
+function savePerson(ev,pid){ev.preventDefault();let name=document.getElementById('pName').value.trim(),opening=Number(document.getElementById('pOpening').value||0);if(!name)return;
+ if(pid){let p=db.people.find(x=>x.id===pid);p.name=name;p.opening=opening}else db.people.push({id:id(),name,opening,entries:[]});
+ save();closeModal();renderHome();if(pid&&currentId===pid)renderStatement()
+}
+function openPersonEdit(){let p=person();if(p)openPersonForm(p)}
+function openEntryForm(e=null){
+ editingEntry=e?.id||null;
+ openModal(`<h3>${e?'Edit transaction':'Add transaction'}</h3><form onsubmit="saveEntry(event,'${e?.id||''}')">
+ <label>Date *</label><input id="eDate" type="date" required value="${e?.date||new Date().toISOString().slice(0,10)}">
+ <div class="grid2"><div><label>Type *</label><select id="eType" onchange="toggleExpense()"><option ${e?.type==='Received'?'selected':''}>Received</option><option ${e?.type==='Paid'?'selected':''}>Paid</option></select></div><div><label>Amount *</label><input id="eAmount" type="number" min="0.01" step="0.01" required value="${e?.amount??''}" placeholder="0.00"></div></div>
+ <label>Note</label><textarea id="eNote" rows="2" maxlength="300" placeholder="Transaction details">${esc(e?.note||'')}</textarea>
+ <label>Expense for</label><select id="eExpense"><option value="Not applicable" ${!e||e.expense==='Not applicable'?'selected':''}>Not applicable</option><option value="Personal expense" ${e?.expense==='Personal expense'?'selected':''}>Personal expense</option><option value="Person's expense" ${e?.expense==="Person's expense"?'selected':''}>${esc(person()?.name||'Person')}'s expense</option></select>
+ <div class="form-actions"><button type="button" class="btn-light" onclick="closeModal()">Cancel</button><button class="btn-primary">Save entry</button></div></form>`)
+}
+function saveEntry(ev,eid){ev.preventDefault();let p=person();if(!p)return;let obj={id:eid||id(),date:document.getElementById('eDate').value,type:document.getElementById('eType').value,amount:Number(document.getElementById('eAmount').value),note:document.getElementById('eNote').value.trim(),expense:document.getElementById('eExpense').value};
+ if(!obj.date||obj.amount<=0)return;let idx=p.entries.findIndex(x=>x.id===eid);if(idx>=0)p.entries[idx]=obj;else p.entries.push(obj);
+ p.entries.sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));save();closeModal();renderStatement()
+}
+function renderStatement(){
+ let p=person();if(!p){showHome();return}
+ document.getElementById('personTitle').textContent=p.name;document.getElementById('personSub').textContent='Account statement · '+p.entries.length+' entries';
+ document.getElementById('printPersonTitle').textContent=p.name+' — Account Statement';document.getElementById('printPersonSub').textContent='Generated '+new Date().toLocaleString();
+ document.getElementById('openingBalance').textContent=money(p.opening);
+ document.getElementById('currentBalance').textContent=money(balance(p));
+ document.getElementById('totalReceived').textContent=money(p.entries.filter(e=>e.type==='Received').reduce((s,e)=>s+e.amount,0));
+ document.getElementById('totalPaid').textContent=money(p.entries.filter(e=>e.type==='Paid').reduce((s,e)=>s+e.amount,0));
+ let arr=[...p.entries].sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
+ let run=Number(p.opening||0);arr=arr.map(e=>{run+=(e.type==='Received'?1:-1)*Number(e.amount);return {...e,remaining:run}});
+ let type=document.getElementById('typeFilter').value,expense=document.getElementById('expenseFilter').value,from=document.getElementById('fromFilter').value,to=document.getElementById('toFilter').value;
+ arr=arr.filter(e=>(!type||e.type===type)&&(!expense||e.expense===expense)&&(!from||e.date>=from)&&(!to||e.date<=to));
+ document.getElementById('entriesBody').innerHTML=arr.map(e=>`<tr><td>${esc(e.date)}</td><td class="type-${e.type.toLowerCase()}">${e.type==='Received'?'+ Received':'− Paid'}</td><td>${money(e.amount)}</td><td>${esc(e.note||'—')}</td><td>${esc(e.expense==="Person's expense"?(p.name+"'s expense"):(e.expense||'Not applicable'))}</td><td class="${e.remaining>=0?'positive':'negative'}"><b>${e.remaining>=0?'+':'−'} ${money(Math.abs(e.remaining))}</b></td><td class="row-actions no-print"><button class="btn-light" onclick="editEntry('${e.id}')">Edit</button><button class="btn-danger" onclick="deleteEntry('${e.id}')">Delete</button></td></tr>`).join('');
+ document.getElementById('noEntries').style.display=arr.length?'none':'block';
+}
+function editEntry(eid){let e=person().entries.find(x=>x.id===eid);if(e)openEntryForm(e)}
+function deleteEntry(eid){let e=person().entries.find(x=>x.id===eid);if(!e)return;openModal(`<h3>Delete transaction</h3><p class="muted">This entry will move to Trash. A reason is required.</p><label>Reason for deletion *</label><textarea id="deleteReason" required rows="3" placeholder="Why are you deleting this entry?"></textarea><div class="form-actions"><button class="btn-light" onclick="closeModal()">Cancel</button><button class="btn-danger" onclick="confirmDeleteEntry('${eid}')">Move to trash</button></div>`)}
+function confirmDeleteEntry(eid){let reason=document.getElementById('deleteReason').value.trim();if(!reason){alert('Please enter a deletion reason.');return}let p=person(),i=p.entries.findIndex(e=>e.id===eid);if(i<0)return;let entry=p.entries.splice(i,1)[0];db.trash.unshift({id:id(),kind:'entry',personId:p.id,personName:p.name,data:entry,reason,deletedAt:new Date().toISOString()});save();closeModal();renderStatement()}
+function deletePerson(){let p=person();if(!p)return;openModal(`<h3>Delete account: ${esc(p.name)}</h3><p class="muted">The account and all its transactions will move to Trash. You can restore it later.</p><label>Reason for deletion *</label><textarea id="deleteReason" rows="3" required placeholder="Why are you deleting this account?"></textarea><div class="form-actions"><button class="btn-light" onclick="closeModal()">Cancel</button><button class="btn-danger" onclick="confirmDeletePerson()">Move account to trash</button></div>`)}
+function confirmDeletePerson(){let reason=document.getElementById('deleteReason').value.trim();if(!reason){alert('Please enter a deletion reason.');return}let p=person();if(!p)return;db.people=db.people.filter(x=>x.id!==p.id);db.trash.unshift({id:id(),kind:'person',personId:p.id,personName:p.name,data:p,reason,deletedAt:new Date().toISOString()});save();closeModal();currentId=null;showScreen('home');renderHome()}
+function openTrash(){history.pushState({screen:'trash'},'','#trash');showScreen('trash');renderTrash()}
+function renderTrash(){let host=document.getElementById('trashList');if(!db.trash.length){host.innerHTML='<div class="empty">Trash is empty.</div>';return}host.innerHTML=db.trash.map(t=>`<div class="trashitem"><strong>${t.kind==='person'?'Account':'Transaction'} · ${esc(t.personName)}</strong><div class="trashmeta">${t.kind==='person'?'Account with '+(t.data.entries?.length||0)+' entries':esc(t.data.date+' · '+t.data.type+' · '+money(t.data.amount))}<br>Reason: ${esc(t.reason)}<br>Deleted: ${new Date(t.deletedAt).toLocaleString()}</div><button class="btn-primary btn-small" onclick="restoreTrash('${t.id}')">Restore</button> <button class="btn-danger btn-small" onclick="permanentDelete('${t.id}')">Delete permanently</button></div>`).join('')}
+function restoreTrash(tid){let t=db.trash.find(x=>x.id===tid);if(!t)return;if(t.kind==='person'){if(db.people.some(p=>p.id===t.personId)){alert('An account with this ID already exists.');return}db.people.push(t.data)}else{let p=db.people.find(p=>p.id===t.personId);if(!p){alert('Restore the related account first.');return}p.entries.push(t.data);p.entries.sort((a,b)=>a.date.localeCompare(b.date))}db.trash=db.trash.filter(x=>x.id!==tid);save();renderTrash()}
+function permanentDelete(tid){let t=db.trash.find(x=>x.id===tid);if(!t)return;if(!confirm('Permanently delete this item? This cannot be undone.'))return;db.trash=db.trash.filter(x=>x.id!==tid);save();renderTrash()}
+function downloadPDF(){window.print()}
+function statementText(p){let rows=[['Date','Type','Amount','Note','Expense for','Remaining']];let run=Number(p.opening||0);[...p.entries].sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>{run+=(e.type==='Received'?1:-1)*Number(e.amount);rows.push([e.date,e.type,money(e.amount),e.note||'',e.expense||'Not applicable',(run>=0?'+ ':'- ')+money(Math.abs(run))])});return rows}
+async function shareStatement(){
+ let p=person();if(!p)return;
+ const rows=statementText(p),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+ const W=1100,pad=58,rowH=48,headerH=250,tableTop=headerH+35,H=tableTop+rows.length*rowH+90;
+ canvas.width=W;canvas.height=Math.max(700,H);
+ ctx.fillStyle='#f2f4f7';ctx.fillRect(0,0,W,canvas.height);
+ ctx.fillStyle='#14243b';ctx.fillRect(0,0,W,headerH);
+ ctx.fillStyle='#fff';ctx.font='bold 42px Arial';ctx.fillText('LEDGERPRO',pad,70);
+ ctx.font='bold 34px Arial';ctx.fillText(p.name+' — Statement',pad,130);
+ ctx.font='22px Arial';ctx.fillStyle='#d0d5dd';ctx.fillText('Generated '+new Date().toLocaleDateString(),pad,175);
+ ctx.fillStyle='#fff';ctx.fillText('Current balance: '+money(balance(p)),pad,220);
+ let widths=[145,130,130,300,190,145],x=pad,y=tableTop;
+ ctx.fillStyle='#e8eef5';ctx.fillRect(pad,y,W-pad*2,rowH);
+ ctx.fillStyle='#344054';ctx.font='bold 18px Arial';
+ rows[0].forEach((v,i)=>{ctx.fillText(v,x+10,y+30);x+=widths[i]});
+ y+=rowH;
+ for(let r=1;r<rows.length;r++){ctx.fillStyle=r%2?'#fff':'#f9fafb';ctx.fillRect(pad,y,W-pad*2,rowH);x=pad;ctx.fillStyle='#344054';ctx.font='17px Arial';
+ rows[r].forEach((v,i)=>{let txt=String(v);while(ctx.measureText(txt).width>widths[i]-18&&txt.length>3)txt=txt.slice(0,-2)+'…';ctx.fillText(txt,x+10,y+30);x+=widths[i]});y+=rowH}
+ ctx.fillStyle='#667085';ctx.font='16px Arial';ctx.fillText('Opening balance: '+money(p.opening)+'     |     Received: '+document.getElementById('totalReceived').textContent+'     |     Paid: '+document.getElementById('totalPaid').textContent,pad,y+45);
+ canvas.toBlob(async blob=>{if(!blob)return;let file=new File([blob],(p.name.replace(/[^a-z0-9]/gi,'_')||'statement')+'_statement.png',{type:'image/png'});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:p.name+' statement',text:'Account statement'});return}}catch(err){if(err.name==='AbortError')return}
+ let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);alert('Statement image downloaded. You can attach it in WhatsApp.');},'image/png');
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+window.addEventListener('pagehide', save);
+window.addEventListener('beforeunload', save);
+(function restoreLastView(){
+  const hash=location.hash||'';
+  if(hash.startsWith('#statement-')){
+    const pid=hash.slice('#statement-'.length);
+    if(db.people.some(p=>p.id===pid)){currentId=pid;showScreen('statement');renderStatement();return;}
+  }
+  renderHome();
+})();
+</script>
+</body></html>
